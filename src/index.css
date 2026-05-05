@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --color-oasis-50: #fbfbf9;
+  --color-oasis-100: #f5f5f0;
+  --color-oasis-200: #e5e5d1;
+  --color-oasis-800: #2d2d24;
+  --color-oasis-900: #1a1a15;
+  --color-rose-50: #fff1f2;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-oasis-50)] text-[var(--color-oasis-900)] font-sans antialiased selection:bg-rose-100;
+  }
+}
+
+.atmosphere-gradient {
+  background: 
+    radial-gradient(circle at 10% 20%, rgba(229, 229, 209, 0.4) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(200, 200, 180, 0.3) 0%, transparent 40%),
+    #fbfbf9;
+}
+
+.glass-card {
+  @apply bg-white/40 backdrop-blur-md border border-white/20 shadow-sm rounded-3xl;
+}
+
+.serif-italic {
+  @apply font-serif italic;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
